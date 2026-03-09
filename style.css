@@ -1,0 +1,200 @@
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  /* colors */
+  --white: #fff;
+  --grey-500: #4d4f62;
+  --grey-400: #6a7178;
+  --red: #ea5454;
+  --cyan: #44d3d2;
+  --blue: #549ef2;
+  --orange: #fcae4a;
+  --box-shadow: #83a6d280;
+
+  /* Spaces */
+  --size-half: 0.5rem;
+  --size-one: 1rem;
+  --size-one-and-half: 1.5rem;
+  --size-double: 2rem;
+  --size-double-and-half: 2.5rem;
+
+  /* font-weight */
+  --small: 0.812rem;
+  --normal: 0.937rem;
+  --medium: 1.25rem;
+  --large: 2.25rem;
+
+  /* Fonts */
+  --extra-light: 200;
+  --regular: 400;
+  --semibold: 600;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  height: 100vh;
+  width: 100vw;
+  display: grid;
+  place-items: center;
+  background: #fafafa;
+}
+
+.container {
+  width: 84%;
+  margin: 3.5rem 1.875rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3.75rem;
+}
+
+/* Text container style */
+.text-container {
+  max-width: 33.75rem;
+  text-align: center;
+  line-height: 140%;
+}
+
+.text-slogan {
+  font-size: var(--size-one-and-half);
+  font-weight: var(--extra-light);
+  letter-spacing: 0.25px;
+  color: var(--grey-500);
+  margin-bottom: var(--size-half);
+}
+
+.header {
+  font-size: var(--size-one-and-half);
+  font-weight: var(--semibold);
+  letter-spacing: 0.25px;
+  color: var(--grey-500);
+  margin-bottom: var(--size-one);
+}
+
+.text-info {
+  font-size: var(--normal);
+  font-weight: var(--regular);
+  letter-spacing: 0.1px;
+}
+
+/* Cards style */
+
+.cards {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--size-double);
+}
+.card {
+  max-width: 21.875rem;
+  padding: var(--size-double);
+  background: var(--white);
+  border-radius: 8px;
+  box-shadow: 0 15px 30px -11px var(--box-shadow);
+}
+
+.card-header {
+  font-size: var(--medium);
+  font-weight: var(--semibold);
+  line-height: 135%;
+  color: var(--grey-500);
+  margin-bottom: var(--size-half);
+}
+
+.card-text {
+  font-size: var(--small);
+  font-weight: var(--regular);
+  line-height: 160%;
+  letter-spacing: 0.09px;
+  color: var(--grey-400);
+  margin-bottom: var(--size-double);
+}
+
+.card-icon {
+  display: block;
+  margin-left: auto;
+}
+
+/* styling top border */
+.supervisor-card {
+  border-top: 4px solid var(--cyan);
+}
+.teambuilder-card {
+  border-top: 4px solid var(--red);
+}
+.karma-card {
+  border-top: 4px solid var(--orange);
+}
+.calculator-card {
+  border-top: 4px solid var(--blue);
+}
+
+/* Media query */
+/* -Tablet view */
+@media screen and (min-width: 48rem) {
+  .container {
+    gap: 4.625rem;
+  }
+
+  .text-slogan {
+    margin-bottom: var(--size-one);
+  }
+  .text-slogan,
+  .header {
+    font-size: var(--large);
+  }
+
+  .card {
+    width: 19.625rem;
+  }
+
+  .cards {
+    width: 41.25rem;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    grid-template-areas:
+      "t t"
+      "s k"
+      "c c";
+    row-gap: var(--size-double);
+    column-gap: var(--size-double);
+  }
+
+  .supervisor-card {
+    grid-area: s;
+  }
+  .teambuilder-card {
+    grid-area: t;
+    place-self: center;
+  }
+  .karma-card {
+    grid-area: k;
+  }
+  .calculator-card {
+    grid-area: c;
+    place-self: center;
+  }
+}
+
+/* -Desktop view */
+@media screen and (min-width: 90rem) {
+  .cards {
+    width: 69.625rem;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    grid-template-areas:
+      "s t c"
+      "s k c";
+  }
+
+  .card {
+    width: 21.875rem;
+  }
+}
